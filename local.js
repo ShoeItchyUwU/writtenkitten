@@ -1,9 +1,9 @@
 var current_word_count = 0;
 var words_for_reward = 100;
-var kittens_earned = 0;
-var kittens_shown = 0;
+var foxs_earned = 0;
+var foxs_shown = 0;
 var warning_shown = false;
-var search_for = 'kitten';
+var search_for = 'fox';
 
 var valid_licenses="4,5,7";
 
@@ -20,7 +20,7 @@ if (typeof localStorage == "undefined") {
 	warning = "#warning-ls";
 }
 
-var next_kitten = {
+var next_fox = {
 	img_url: '',
 	page_url: '',
 	alt: ''
@@ -63,16 +63,16 @@ function word_count(text, wc) {
 	wc.value = words.length;
 	current_word_count = wc.value = words.length;
 	$("#displayWords").html(wc.value);
-	kittens_earned = current_word_count / words_for_reward;
-	if (kittens_earned >= ((kittens_shown*1)+1)) {
+	foxs_earned = current_word_count / words_for_reward;
+	if (foxs_earned >= ((foxs_shown*1)+1)) {
 		
 		if(current_word_count > 90 && current_word_count < 110){
 			set_search($('#search').val());
 			search_for = $('#search').val();
-			fetch_next_kitten();
+			fetch_next_fox();
 		}
 		
-		show_kitten();
+		show_fox();
 		
 	}
 }
@@ -90,15 +90,15 @@ function hide_warning(immediate) {
 	warning_shown = true;
 }
 
-function show_kitten() {
+function show_fox() {
 	hide_warning(true);
-	kittens_shown++;
-	$("#kittenFrame").css("background-image", "url(" + next_kitten.img_url + ")");
-	$("#kittenCredit").html("<a href='" + next_kitten.page_url + "'>" + next_kitten.alt + "</a>");
-	fetch_next_kitten();
+	foxs_shown++;
+	$("#foxFrame").css("background-image", "url(" + next_fox.img_url + ")");
+	$("#foxCredit").html("<a href='" + next_fox.page_url + "'>" + next_fox.alt + "</a>");
+	fetch_next_fox();
 }
 
-function fetch_next_kitten() {
+function fetch_next_fox() {
 	if (getParameterByName("search")) {
 		// if they are using a URL param, take them very literally. They
 		// generally know what they're doing.
@@ -123,18 +123,18 @@ function fetch_next_kitten() {
 					attrib = " (" + license.shortname + ")";
 				}
 			}
-			next_kitten.img_url = "http://farm" + photo.farm + ".static.flickr.com/" + photo.server + "/" + photo.id + "_" + photo.secret + "_z.jpg";
-			next_kitten.page_url = "http://www.flickr.com/photos/" + photo.owner + "/" + photo.id;
-			next_kitten.alt = photo.title + " by " + photo.ownername + attrib;
-			$("#nextKitten").attr("src", next_kitten.img_url);
+			next_fox.img_url = "http://farm" + photo.farm + ".static.flickr.com/" + photo.server + "/" + photo.id + "_" + photo.secret + "_z.jpg";
+			next_fox.page_url = "http://www.flickr.com/photos/" + photo.owner + "/" + photo.id;
+			next_fox.alt = photo.title + " by " + photo.ownername + attrib;
+			$("#nextfox").attr("src", next_fox.img_url);
 		}
 	});
 }
 
 function set_reward(howmany) {
 	words_for_reward = howmany;
-	kittens_earned = current_word_count / howmany;
-	kittens_shown = parseInt(kittens_earned);
+	foxs_earned = current_word_count / howmany;
+	foxs_shown = parseInt(foxs_earned);
 }
 
 function set_search(search) {
@@ -149,8 +149,8 @@ function set_search(search) {
 }
 
 function set_title() {
-	if (search_for != "kitten") {
-		$("#titleKitten").html("<strike>Kitten!</strike>");
+	if (search_for != "fox") {
+		$("#titlefox").html("<strike>fox!</strike>");
 		$("#titleSearch").html("&nbsp;" + search_for + "!");
 	}
 }
