@@ -4,7 +4,23 @@ var foxs_earned = 0;
 var foxs_shown = 0;
 var warning_shown = false;
 var search_for = 'fox';
-var flickr_search_term = "fox,cute";
+var last_fox_index = -1;
+
+var fox_files = [
+	"Red_fox.jpg",
+	"Red_Fox_(Vulpes_vulpes)_(4).jpg",
+	"Red_fox_in_Great_Otway_National_Park_in_Victoria_(Australia)_in_2019.jpg",
+	"Red_fox_(Vulpes_vulpes_crucigera)_Skalnate_Pleso.jpg",
+	"Red_fox_detailed_photo.jpg",
+	"European_red_fox_(Vulpes_vulpes).jpg",
+	"Red_fox_(Vulpes_vulpes_crucigera)_Skalnate_Pleso_2.jpg",
+	"Red_fox_image.jpg",
+	"Red_Fox_2012.jpg",
+	"Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog.jpg",
+	"Red_Fox_(Vulpes_vulpes)_-British_Wildlife_Centre-8.jpg",
+	"Alaska_Red_Fox_(Vulpes_vulpes).jpg",
+	"Red_fox_at_Gamla.jpg"
+];
 
 var warning;
 if (typeof localStorage == "undefined") {
@@ -57,53 +73,30 @@ function hide_warning(immediate) {
 function show_fox() {
 	hide_warning(true);
 	foxs_shown++;
-	if (next_fox.img_url) {
-		render_fox(next_fox.img_url, next_fox.page_url, next_fox.alt);
+	if (!next_fox.img_url) {
 		fetch_next_fox();
-	} else {
-		fetch_next_fox(true);
 	}
-}
-
-function render_fox(imgUrl, pageUrl, altText) {
 	var imgEl = document.getElementById("foxImage");
 	var creditEl = document.getElementById("foxCredit");
 	if (imgEl) {
-		imgEl.innerHTML = "<img src='" + imgUrl + "' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>";
+		imgEl.innerHTML = "<img src='" + next_fox.img_url + "' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>";
 	}
 	if (creditEl) {
-		creditEl.innerHTML = "<a href='" + pageUrl + "' target='_blank'>" + altText + "</a>";
+		creditEl.innerHTML = "<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>";
 	}
+	fetch_next_fox();
 }
 
-function fetch_next_fox(showImmediately) {
-	var animal = search_for.replace(',cute', '') || 'fox';
-	var query = encodeURIComponent(animal + " wildlife");
-	var apiUrl = "https://wikimedia.org" + query + "&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*";
-
-	fetch(apiUrl)
-		.then(function(response) { return response.json(); })
-		.then(function(data) {
-			if (data && data.query && data.query.pages) {
-				var pages = Object.values(data.query.pages).filter(function(p) {
-					return p.imageinfo && p.imageinfo[0] && (p.imageinfo[0].thumburl || p.imageinfo[0].url);
-				});
-				if (pages.length > 0) {
-					var randomPage = pages[Math.floor(Math.random() * pages.length)];
-					var info = randomPage.imageinfo[0];
-					next_fox.img_url = info.thumburl || info.url;
-					next_fox.page_url = info.descriptionurl;
-					next_fox.alt = "Photo via Wikimedia Commons";
-					if (showImmediately) {
-						render_fox(next_fox.img_url, next_fox.page_url, next_fox.alt);
-						fetch_next_fox(false);
-					}
-				}
-			}
-		})
-		.catch(function(err) {
-			console.error("Error fetching image:", err);
-		});
+function fetch_next_fox() {
+	var randomIndex = Math.floor(Math.random() * fox_files.length);
+	if (randomIndex === last_fox_index && fox_files.length > 1) {
+		randomIndex = (randomIndex + 1) % fox_files.length;
+	}
+	last_fox_index = randomIndex;
+	var fileName = fox_files[randomIndex];
+	next_fox.img_url = "https://wikimedia.org" + fileName + "?width=500";
+	next_fox.page_url = "https://commons.wikimedia.org/wiki/File:" + fileName;
+	next_fox.alt = "Photo via Wikimedia Commons";
 }
 
 function set_reward(howmany) {
@@ -117,12 +110,10 @@ function set_search(searchTerm) {
 	if (tmp) {
 		tmp = tmp.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 		search_for = tmp;
-		flickr_search_term = tmp + ',cute';
 	} else {
 		search_for = searchTerm + ',cute';
 	}
 	set_title();
-	fetch_next_fox();
 }
 
 function set_title() {
