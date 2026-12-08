@@ -69,10 +69,25 @@ function show_fox() {
 }
 
 function fetch_next_fox() {
-	var randomNum = Math.floor(Math.random() * 123) + 1;
-	next_fox.img_url = "https://randomfox.ca" + randomNum + ".jpg";
-	next_fox.page_url = "https://randomfox.ca" + randomNum;
-	next_fox.alt = "Photo via RandomFox";
+	var animal = search_for.replace(',cute', '') || 'fox';
+	var query = encodeURIComponent("filetype:bitmap " + animal + " wildlife");
+	var apiUrl = "https://wikimedia.org" + query + "&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*";
+
+	fetch(apiUrl)
+		.then(function(response) { return response.json(); })
+		.then(function(data) {
+			if (data && data.query && data.query.pages) {
+				var pages = Object.values(data.query.pages);
+				var randomPage = pages[Math.floor(Math.random() * pages.length)];
+				var info = randomPage.imageinfo[0];
+				next_fox.img_url = info.thumburl || info.url;
+				next_fox.page_url = info.descriptionurl;
+				next_fox.alt = "Photo via Wikimedia Commons";
+			}
+		})
+		.catch(function(err) {
+			console.error("Error fetching image:", err);
+		});
 }
 
 function set_reward(howmany) {
@@ -91,6 +106,7 @@ function set_search(searchTerm) {
 		search_for = searchTerm + ',cute';
 	}
 	set_title();
+	fetch_next_fox();
 }
 
 function set_title() {
