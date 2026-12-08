@@ -57,32 +57,48 @@ function hide_warning(immediate) {
 function show_fox() {
 	hide_warning(true);
 	foxs_shown++;
-	var imgEl = document.getElementById("foxImage");
-	var creditEl = document.getElementById("foxCredit");
-	if (imgEl && next_fox.img_url) {
-		imgEl.innerHTML = "<img src='" + next_fox.img_url + "' referrerpolicy='no-referrer' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>";
+	if (next_fox.img_url) {
+		render_fox(next_fox.img_url, next_fox.page_url, next_fox.alt);
+		fetch_next_fox();
+	} else {
+		fetch_next_fox(true);
 	}
-	if (creditEl && next_fox.page_url) {
-		creditEl.innerHTML = "<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>";
-	}
-	fetch_next_fox();
 }
 
-function fetch_next_fox() {
+function render_fox(imgUrl, pageUrl, altText) {
+	var imgEl = document.getElementById("foxImage");
+	var creditEl = document.getElementById("foxCredit");
+	if (imgEl) {
+		imgEl.innerHTML = "<img src='" + imgUrl + "' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>";
+	}
+	if (creditEl) {
+		creditEl.innerHTML = "<a href='" + pageUrl + "' target='_blank'>" + altText + "</a>";
+	}
+}
+
+function fetch_next_fox(showImmediately) {
 	var animal = search_for.replace(',cute', '') || 'fox';
-	var query = encodeURIComponent("filetype:bitmap " + animal + " wildlife");
-	var apiUrl = "https://wikimedia.org" + query + "&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*";
+	var query = encodeURIComponent(animal + " wildlife");
+	var apiUrl = "https://wikimedia.org" + query + "&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*";
 
 	fetch(apiUrl)
 		.then(function(response) { return response.json(); })
 		.then(function(data) {
 			if (data && data.query && data.query.pages) {
-				var pages = Object.values(data.query.pages);
-				var randomPage = pages[Math.floor(Math.random() * pages.length)];
-				var info = randomPage.imageinfo[0];
-				next_fox.img_url = info.thumburl || info.url;
-				next_fox.page_url = info.descriptionurl;
-				next_fox.alt = "Photo via Wikimedia Commons";
+				var pages = Object.values(data.query.pages).filter(function(p) {
+					return p.imageinfo && p.imageinfo[0] && (p.imageinfo[0].thumburl || p.imageinfo[0].url);
+				});
+				if (pages.length > 0) {
+					var randomPage = pages[Math.floor(Math.random() * pages.length)];
+					var info = randomPage.imageinfo[0];
+					next_fox.img_url = info.thumburl || info.url;
+					next_fox.page_url = info.descriptionurl;
+					next_fox.alt = "Photo via Wikimedia Commons";
+					if (showImmediately) {
+						render_fox(next_fox.img_url, next_fox.page_url, next_fox.alt);
+						fetch_next_fox(false);
+					}
+				}
 			}
 		})
 		.catch(function(err) {
