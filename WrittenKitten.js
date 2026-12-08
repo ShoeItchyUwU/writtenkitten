@@ -58,7 +58,7 @@ function hide_warning(immediate) {
 function show_fox() {
 	hide_warning(true);
 	foxs_shown++;
-	$("#foxFrame").css("background-image", "url(" + next_fox.img_url + ")");
+	$("#foxFrame").html("<img src='" + next_fox.img_url + "' style='max-width: 500px; max-height: 400px; border-radius: 8px; margin-top: 10px;'>");
 	$("#foxCredit").html("<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>");
 	fetch_next_fox();
 }
