@@ -72,7 +72,7 @@ function word_count(text, wc) {
 		if(current_word_count > 90 && current_word_count < 110){
 			if($('#search').val() != search_for){
 				search_for = $('#search').val();
-				flickr_search_term = $('#search').val(); + ',cute';
+				flickr_search_term = $('#search').val() + ',cute';
 			}
 			fetch_next_fox();
 		}
@@ -115,39 +115,12 @@ function fetch_next_fox() {
 		// add "cute" to search if item is selected from dropdown. it just
 		// works better that way.
 		flickr_search_term = search_for;
-	}
 
-	var flickr_url = "https://api.flickr.com/services/rest/?api_key=0fa41c7f9709b1d850756011e09bbef6&format=json&sort=interestingness-desc&method=flickr.photos.search&license=" + valid_licenses + "&extras=owner_name,license&tags=" + flickr_search_term + "&tag_mode=all&jsoncallback=?";
-
-	$.getJSON(flickr_url, function(data) {
-		if (data.stat == "ok") {
-			var i = Math.ceil(Math.random() * data.photos.photo.length);
-			var photo = data.photos.photo[i];
-			console.log(photo);
-			if(photo.owner) {
-				if(photo.owner == "jus10h" || photo.owner == "evaindia" || photo.owner == "gailhampshire" || photo.owner == 'gails_pictures' || photo.owner.includes('rachel swallow') || photo.owner == 'falconghost' || photo.owner == 'sebilden' || photo.title.includes('AI artwork')){
-					//console.log('skipping banned owners ' + photo.owner);
-					fetch_next_fox();
-					return false;
-				}
-			}
-			
-			var attrib = "";
-			if (license = license_list[photo.license]) {
-				if (license.url) {
-					attrib = " (<a href=\"" + license.url + "\">" + license.shortname + "</a>)";
-				} else {
-					attrib = " (" + license.shortname + ")";
-				}
-			}
-			next_fox.img_url = "http://farm" + photo.farm + ".static.flickr.com/" + photo.server + "/" + photo.id + "_" + photo.secret + "_z.jpg";
-			next_fox.page_url = "http://www.flickr.com/photos/" + photo.owner + "/" + photo.id;
-			next_fox.alt = photo.title + " by " + photo.owner + attrib;
-			next_fox.sharefb = 'https://www.facebook.com/sharer.php?u=' + next_fox.page_url;
-			next_fox.sharetwitter = 'https://twitter.com/intent/tweet?url=' + next_fox.page_url + '&text=Check out the cute ' + search_for + ' I found on writtenfox.co!';
-			$("#nextfox").attr("src", next_fox.img_url);
-		}
-	});
+function fetch_next_fox() {
+  $.getJSON("https://randomfox.ca/floof/", function(data) {
+    next_fox_url = data.image;
+    $("#fox-frame").css("background-image", "url(" + next_fox_url + ")");
+  });
 }
 
 function set_reward(howmany) {
