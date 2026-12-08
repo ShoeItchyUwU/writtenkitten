@@ -60,7 +60,7 @@ function show_fox() {
 	var imgEl = document.getElementById("foxImage");
 	var creditEl = document.getElementById("foxCredit");
 	if (imgEl && next_fox.img_url) {
-		imgEl.innerHTML = "<img src='" + next_fox.img_url + "' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>";
+		imgEl.innerHTML = "<img src='" + next_fox.img_url + "' referrerpolicy='no-referrer' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>";
 	}
 	if (creditEl && next_fox.page_url) {
 		creditEl.innerHTML = "<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>";
