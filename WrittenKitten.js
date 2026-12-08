@@ -7,19 +7,12 @@ var search_for = 'fox';
 var last_fox_index = -1;
 
 var fox_files = [
-	"Red_fox.jpg",
-	"Red_Fox_(Vulpes_vulpes)_(4).jpg",
-	"Red_fox_in_Great_Otway_National_Park_in_Victoria_(Australia)_in_2019.jpg",
-	"Red_fox_(Vulpes_vulpes_crucigera)_Skalnate_Pleso.jpg",
-	"Red_fox_detailed_photo.jpg",
-	"European_red_fox_(Vulpes_vulpes).jpg",
-	"Red_fox_(Vulpes_vulpes_crucigera)_Skalnate_Pleso_2.jpg",
-	"Red_fox_image.jpg",
-	"Red_Fox_2012.jpg",
-	"Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog.jpg",
-	"Red_Fox_(Vulpes_vulpes)_-British_Wildlife_Centre-8.jpg",
-	"Alaska_Red_Fox_(Vulpes_vulpes).jpg",
-	"Red_fox_at_Gamla.jpg"
+	"https://unsplash.com",
+	"https://unsplash.com",
+	"https://unsplash.com",
+	"https://unsplash.com",
+	"https://unsplash.com",
+	"https://unsplash.com"
 ];
 
 var warning;
@@ -93,10 +86,9 @@ function fetch_next_fox() {
 		randomIndex = (randomIndex + 1) % fox_files.length;
 	}
 	last_fox_index = randomIndex;
-	var fileName = fox_files[randomIndex];
-	next_fox.img_url = "https://wikimedia.org" + fileName + "?width=500";
-	next_fox.page_url = "https://commons.wikimedia.org/wiki/File:" + fileName;
-	next_fox.alt = "Photo via Wikimedia Commons";
+	next_fox.img_url = fox_files[randomIndex];
+	next_fox.page_url = "https://unsplash.com";
+	next_fox.alt = "Photo via Unsplash";
 }
 
 function set_reward(howmany) {
