@@ -124,7 +124,7 @@ function tabs(e) {
 		var start = el.selectionStart;
 		var end = el.selectionEnd;
 		var value = el.value;
-		el.value = value.substring(0, start + "\t" + value.substring(end));
+		el.value = value.substring(0, start) + "\t" + value.substring(end);
 		el.selectionStart = el.selectionEnd = start + 1;
 		e.preventDefault();
 	}
