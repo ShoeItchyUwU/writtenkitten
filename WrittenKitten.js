@@ -4,15 +4,7 @@ var foxs_earned = 0;
 var foxs_shown = 0;
 var warning_shown = false;
 var search_for = 'fox';
-var flickr_search_term = "fox,cute"
-
-var valid_licenses="4,5,7";
-
-/*
-4 - Attribution License (http://creativecommons.org/licenses/by/2.0/)
-5 - Attribution-ShareAlike License (http://creativecommons.org/licenses/by-sa/2.0/)
-7 - No known copyright restrictions (http://flickr.com/commons/usage/)
-*/
+var flickr_search_term = "fox,cute";
 
 var warning;
 if (typeof localStorage == "undefined") {
@@ -28,28 +20,6 @@ var next_fox = {
 	sharefb: '',
 	sharetwitter: ''
 };
-
-//Get license info
-var license_url = "https://api.flickr.com/services/rest/?format=json&method=flickr.photos.licenses.getInfo&api_key=5dfc80756edad8d0566cf40f0909324e&jsoncallback=?";
-var custom_shorts = {"No known copyright restrictions": "Flickr Commons"};
-var license_list = [];
-$.getJSON(license_url, function(data) {
-	if (data.stat == "ok") {
-		$.each(data.licenses.license,function(idx,el) {
-			licdata = {"name": el.name,"url": el.url};
-			//Assign short
-			if(shortcc = licdata.url.match(/creativecommons\.org\/licenses\/([^\/]+)\//)) {
-			licdata["shortname"] = 'CC-' + shortcc[1].toUpperCase();
-			} else if(custshort = custom_shorts[licdata.name]) {
-			licdata["shortname"] = custshort;
-			} else {
-			licdata["shortname"] = licdata.name;
-			}
-			
-			license_list[el.id] = licdata;
-		});
-	}
-});
 
 function word_count(text, wc) {
 	if (typeof localStorage != "undefined") {
@@ -68,17 +38,7 @@ function word_count(text, wc) {
 	$("#displayWords").html(wc.value);
 	foxs_earned = current_word_count / words_for_reward;
 	if (foxs_earned >= ((foxs_shown*1)+1)) {
-		
-		if(current_word_count > 90 && current_word_count < 110){
-			if($('#search').val() != search_for){
-				search_for = $('#search').val();
-				flickr_search_term = $('#search').val() + ',cute';
-			}
-			fetch_next_fox();
-		}
-		
 		show_fox();
-		
 	}
 }
 
@@ -99,28 +59,16 @@ function show_fox() {
 	hide_warning(true);
 	foxs_shown++;
 	$("#foxFrame").css("background-image", "url(" + next_fox.img_url + ")");
-	console.log(next_fox.img_url);
-	$("#foxCredit").html("<a href='" + next_fox.page_url + "'>" + next_fox.alt + "</a><br><a href='" + next_fox.sharefb + "'>Share on Facebook</a><br><a href='" + next_fox.sharetwitter + "'>Share on Twitter</a>");
-	console.log($("#foxCredit").html);
+	$("#foxCredit").html("<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>");
 	fetch_next_fox();
 }
 
 function fetch_next_fox() {
-	if (getParameterByName("search")) {
-		// if they are using a URL param, take them very literally. They
-		// generally know what they're doing.
-		search_for = getParameterByName("search");
-		flickr_search_term = search_for + ',cute';
-	} else {
-		// add "cute" to search if item is selected from dropdown. it just
-		// works better that way.
-		flickr_search_term = search_for;
-
-function fetch_next_fox() {
-  $.getJSON("https://randomfox.ca/floof/", function(data) {
-    next_fox_url = data.image;
-    $("#fox-frame").css("background-image", "url(" + next_fox_url + ")");
-  });
+	$.getJSON("https://randomfox.ca/floof/", function(data) {
+		next_fox.img_url = data.image;
+		next_fox.page_url = data.link;
+		next_fox.alt = "Photo via RandomFox";
+	});
 }
 
 function set_reward(howmany) {
@@ -173,22 +121,11 @@ function restore_text() {
 function tabs(e) {
 	if(e.keyCode === 9) { // if tab
 		var el = e.target;
-
-		// get caret position or selection
 		var start = el.selectionStart;
 		var end = el.selectionEnd;
-		
 		var value = el.value;
-		
-		// set text to: text before caret + tab + text after caret
-		el.valuse = value.substring(0, start
-					+ "\t"
-					+ value.substring(end));
-		
-		// reset caret position
+		el.value = value.substring(0, start) + "\t" + value.substring(end);
 		el.selectionStart = el.selectionEnd = start + 1;
-		
-		// keep focus
 		e.preventDefault();
 	}
 }
@@ -197,4 +134,5 @@ function initPage() {
 	set_search($('#search').val());
 	set_title();
 	restore_text();
+	fetch_next_fox();
 }
