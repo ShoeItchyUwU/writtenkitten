@@ -8,17 +8,15 @@ var flickr_search_term = "fox,cute";
 
 var warning;
 if (typeof localStorage == "undefined") {
-	warning = "#warning-no-ls";
+	warning = "warning-no-ls";
 } else {
-	warning = "#warning-ls";
+	warning = "warning-ls";
 }
 
 var next_fox = {
 	img_url: '',
 	page_url: '',
-	alt: '',
-	sharefb: '',
-	sharetwitter: ''
+	alt: ''
 };
 
 function word_count(text, wc) {
@@ -30,45 +28,57 @@ function word_count(text, wc) {
 		show_warning();
 	}
 	
-	text = text.replace(/^\s*|\s*$/g,''); //removes whitespace from front and end
-	text = text.replace(/\s+/g,' '); // collapse multiple consecutive spaces
-	var words = text.split(" ");
+	text = text.replace(/^\s*|\s*$/g,'');
+	text = text.replace(/\s+/g,' ');
+	var words = text === "" ? [] : text.split(" ");
 	wc.value = words.length;
-	current_word_count = wc.value = words.length;
-	$("#displayWords").html(wc.value);
+	current_word_count = wc.value;
+	
+	var displayEl = document.getElementById("displayWords");
+	if (displayEl) displayEl.innerHTML = wc.value;
+	
 	foxs_earned = current_word_count / words_for_reward;
-	if (foxs_earned >= ((foxs_shown*1)+1)) {
+	if (foxs_earned >= ((foxs_shown * 1) + 1)) {
 		show_fox();
 	}
 }
 
 function show_warning() {
-	$(warning).fadeIn("slow");
+	var warnEl = document.getElementById(warning);
+	if (warnEl) warnEl.style.display = "block";
 }
 
 function hide_warning(immediate) {
-	if (immediate == true) {
-		$(warning).hide();
-	} else {
-		$(warning).fadeOut("slow");
-	}
+	var warnEl = document.getElementById(warning);
+	if (warnEl) warnEl.style.display = "none";
 	warning_shown = true;
 }
 
 function show_fox() {
 	hide_warning(true);
 	foxs_shown++;
-	$("#foxImage").html("<img src='" + next_fox.img_url + "' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>");
-	$("#foxCredit").html("<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>");
+	var imgEl = document.getElementById("foxImage");
+	var creditEl = document.getElementById("foxCredit");
+	if (imgEl && next_fox.img_url) {
+		imgEl.innerHTML = "<img src='" + next_fox.img_url + "' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>";
+	}
+	if (creditEl && next_fox.page_url) {
+		creditEl.innerHTML = "<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>";
+	}
 	fetch_next_fox();
 }
 
 function fetch_next_fox() {
-	$.getJSON("https://randomfox.ca", function(data) {
-		next_fox.img_url = data.image;
-		next_fox.page_url = data.link;
-		next_fox.alt = "Photo via RandomFox";
-	});
+	fetch("https://randomfox.ca")
+		.then(function(response) { return response.json(); })
+		.then(function(data) {
+			next_fox.img_url = data.image;
+			next_fox.page_url = data.link;
+			next_fox.alt = "Photo via RandomFox";
+		})
+		.catch(function(err) {
+			console.error("Error fetching fox:", err);
+		});
 }
 
 function set_reward(howmany) {
@@ -78,25 +88,26 @@ function set_reward(howmany) {
 }
 
 function set_search(searchTerm) {
-	if (tmp = getParameterByName("search")) {
-		tmp.replace(/</g, "&lt;").replace(/>/g, "&gt;"); // sanitize
+	var tmp = getParameterByName("search");
+	if (tmp) {
+		tmp = tmp.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 		search_for = tmp;
 		flickr_search_term = tmp + ',cute';
 	} else {
 		search_for = searchTerm + ',cute';
 	}
-	
 	set_title();
 }
 
 function set_title() {
+	var titleFoxEl = document.getElementById("titlefox");
+	var titleSearchEl = document.getElementById("titleSearch");
 	if (search_for != "fox,cute") {
-		$("#titlefox").html("<strike>fox!</strike>");
-		$("#titleSearch").html("&nbsp;" + search_for.replace(',cute','') + "!");
-	}
-	else {
-		$("#titlefox").html("fox!");
-		$("#titleSearch").html("");
+		if (titleFoxEl) titleFoxEl.innerHTML = "<strike>fox!</strike>";
+		if (titleSearchEl) titleSearchEl.innerHTML = "&nbsp;" + search_for.replace(',cute','') + "!";
+	} else {
+		if (titleFoxEl) titleFoxEl.innerHTML = "fox!";
+		if (titleSearchEl) titleSearchEl.innerHTML = "";
 	}
 }
 
@@ -113,13 +124,14 @@ function getParameterByName(name) {
 }
 
 function restore_text() {
-	if (typeof localStorage != "undefined") { 
-		$("#writearea").attr("value", localStorage.text);
+	if (typeof localStorage != "undefined" && localStorage.text) {
+		var writeEl = document.getElementById("writearea");
+		if (writeEl) writeEl.value = localStorage.text;
 	}
 }
 
 function tabs(e) {
-	if(e.keyCode === 9) { // if tab
+	if (e.keyCode === 9) {
 		var el = e.target;
 		var start = el.selectionStart;
 		var end = el.selectionEnd;
@@ -131,7 +143,8 @@ function tabs(e) {
 }
 
 function initPage() {
-	set_search($('#search').val());
+	var searchEl = document.getElementById("search");
+	set_search(searchEl ? searchEl.value : "fox");
 	set_title();
 	restore_text();
 	fetch_next_fox();
