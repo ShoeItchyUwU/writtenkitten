@@ -7,12 +7,23 @@ var search_for = 'fox';
 var last_fox_index = -1;
 
 var fox_files = [
-	"https://unsplash.com",
-	"https://unsplash.com",
-	"https://unsplash.com",
-	"https://unsplash.com",
-	"https://unsplash.com",
-	"https://unsplash.com"
+	"https://images.unsplash.com/photo-1760463306206-b2fa488a7a44?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1760007417622-9d662ee3e211?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://plus.unsplash.com/premium_photo-1669310457639-7dfa238f30bf?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://plus.unsplash.com/premium_photo-1664299180176-197d578e38c5?q=80&w=818&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1604417389023-3018ace0afbf?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1644125003076-ce465d331769?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1605101479435-005f9c563944?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1792692465905-3182727af631?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://plus.unsplash.com/premium_photo-1661963813924-d75bc5202873?q=80&w=1193&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1621206593424-6e4e8f6336e9?q=80&w=734&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1619148189616-013b06952c04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1470165511815-34e78ff7a111?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1484312152213-d713e8b7c053?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1601237638950-cf0c4c46c37d?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://plus.unsplash.com/premium_photo-1664299499486-0855b1d9e22d?q=80&w=1183&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1506657047594-19a6c6a72bd0?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+	"https://images.unsplash.com/photo-1470093851219-69951fcbb533?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
 ];
 
 var warning;
