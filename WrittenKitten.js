@@ -58,13 +58,13 @@ function hide_warning(immediate) {
 function show_fox() {
 	hide_warning(true);
 	foxs_shown++;
-	$("#foxFrame").html("<img src='" + next_fox.img_url + "' style='max-width: 500px; max-height: 400px; border-radius: 8px; margin-top: 10px;'>");
+	$("#foxImage").html("<img src='" + next_fox.img_url + "' style='max-width: 100%; max-height: 450px; border-radius: 8px;'>");
 	$("#foxCredit").html("<a href='" + next_fox.page_url + "' target='_blank'>" + next_fox.alt + "</a>");
 	fetch_next_fox();
 }
 
 function fetch_next_fox() {
-	$.getJSON("https://randomfox.ca/floof/", function(data) {
+	$.getJSON("https://randomfox.ca", function(data) {
 		next_fox.img_url = data.image;
 		next_fox.page_url = data.link;
 		next_fox.alt = "Photo via RandomFox";
@@ -124,7 +124,7 @@ function tabs(e) {
 		var start = el.selectionStart;
 		var end = el.selectionEnd;
 		var value = el.value;
-		el.value = value.substring(0, start) + "\t" + value.substring(end);
+		el.value = value.substring(0, start + "\t" + value.substring(end));
 		el.selectionStart = el.selectionEnd = start + 1;
 		e.preventDefault();
 	}
