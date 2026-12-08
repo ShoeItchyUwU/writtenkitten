@@ -4,22 +4,10 @@
 <title>Written? fox!</title>
 <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" itemprop="description" content="The Internet's best write-reward system! Write one hundred words, get an image of a fox!"/>
-<link rel="canonical" href="//writtenfox.co"/>
-<meta property="og:title" content="Written? fox!"/>
-<meta property="og:url" content="http://www.writtenfox.com/"/>
-<meta property="og:image" content="http://writtenfox.co/images/logo.jpg"/>
-<meta property="og:site_name" content="Written? fox!"/>
-<meta property="og:description" content="The Internet's best write-reward system! Write one hundred words, get an image of a fox!"/>
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:site" content="@josh_walcher"/>
-<meta name="twitter:domain" content="http://writtenfox.co"/>
-<meta name="twitter:description" content="The Internet's best write-reward system! Write one hundred words, get an image of a fox!"/>
-<meta itemprop="image" content="http://writtenfox.co/images/logo.jpg"/>
-<link href="http://fonts.googleapis.com/css?family=Indie+Flower" rel="stylesheet" type="text/css" />
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.0/jquery.min.js"></script>
+<link href="https://googleapis.com" rel="stylesheet" type="text/css" />
+<script src="https://googleapis.com"></script>
 <link rel="stylesheet" type="text/css" href="styles.css"/>
 
 <!--[if IE ]>
@@ -33,52 +21,58 @@
 <div id="main">
 <a name="top"></a>
 <h1>Written? <span id="titlefox">fox!</span><span id="titleSearch"></span></h1>
-<div id="foxFrame">
-  <div id="warning-no-ls" class="warning" style="display:none">
-    <h2>Warning!</h2>
-    <p>We don&apos;t save your work for you! You&apos;ll need to regularly copy
-        and paste your text into a word processor or other application to save it permanently.</p>
-    <p>If you want your work saved even if you close your browser,
-    upgrade to a recent version of <a href="https://www.google.com/chrome/">Chrome</a>,
-      <a href="http://www.mozilla.org/firefox/">Firefox</a>, <a href="http://www.apple.com/safari/">Safari</a>
-      or <a href="http://www.opera.com/">Opera</a>.</p>
-    <p class="hidelink"><a href="#" class="hide" onClick="hide_warning()">OK, got it!</a></p>
-  </div>
-  <div id="warning-ls" class="warning" style="display:none">
-    <h2>Hey!</h2>
-    <p>Looks like your browser supports local storage.  That's great!
-        Your writing will be saved even if you close this page.</p>
-    <p>We can't take responsibility for things going wrong, though, so you might want to
-    copy and paste your work to an external document every so often, just in case.</p>
-    <p class="hidelink"><a href="#" class="hide" onClick="hide_warning()">OK, got it!</a></p>
-  </div>
-  <div id="foxCredit"></div>
-</div>
 
-<form>
-  <input type="hidden" name="hidden_count" value="" disabled  />
-  <textarea id="writearea" cols="80" rows="30" onKeyDown= "tabs(event);" onKeyUp="word_count(this.value, hidden_count);"></textarea>
-</form>
-<form id="controls">
-  <span class="meta">
-    Fresh
-    <select id="search" onChange="set_search(this.value)">
-    <option value="fox">fox</option>
-    <option value="puppy">puppy</option>
-    <option value="bunny">bunny</option>
-    </select>
-    every
-    <select id="howmany" onChange="set_reward(this.value)">
-    <option value="100">100</option>
-    <option value="200">200</option>
-    <option value="500">500</option>
-    <option value="1000">1000</option>
-    </select> words
-  </span>
-  <span class="meta">
-  Current word count: <span id="displayWords">0</span>
-  </span>
-</form>
+<div style="display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap;">
+  <div>
+    <form>
+      <input type="hidden" name="hidden_count" value="" disabled />
+      <textarea id="writearea" cols="80" rows="30" onKeyDown="tabs(event);" onKeyUp="word_count(this.value, hidden_count);"></textarea>
+    </form>
+    <form id="controls">
+      <span class="meta">
+        Fresh
+        <select id="search" onChange="set_search(this.value)">
+        <option value="fox">fox</option>
+        <option value="puppy">puppy</option>
+        <option value="bunny">bunny</option>
+        </select>
+        every
+        <select id="howmany" onChange="set_reward(this.value)">
+        <option value="100">100</option>
+        <option value="200">200</option>
+        <option value="500">500</option>
+        <option value="1000">1000</option>
+        </select> words
+      </span>
+      <span class="meta">
+      Current word count: <span id="displayWords">0</span>
+      </span>
+    </form>
+  </div>
+
+  <div id="foxFrame" style="max-width: 500px;">
+    <div id="warning-no-ls" class="warning" style="display:none">
+      <h2>Warning!</h2>
+      <p>We don&apos;t save your work for you! You&apos;ll need to regularly copy
+          and paste your text into a word processor or other application to save it permanently.</p>
+      <p>If you want your work saved even if you close your browser,
+      upgrade to a recent version of <a href="https://www.google.com/chrome/">Chrome</a>,
+        <a href="http://www.mozilla.org/firefox/">Firefox</a>, <a href="http://www.apple.com/safari/">Safari</a>
+        or <a href="http://www.opera.com/">Opera</a>.</p>
+      <p class="hidelink"><a href="#" class="hide" onClick="hide_warning()">OK, got it!</a></p>
+    </div>
+    <div id="warning-ls" class="warning" style="display:none">
+      <h2>Hey!</h2>
+      <p>Looks like your browser supports local storage. That's great!
+          Your writing will be saved even if you close this page.</p>
+      <p>We can't take responsibility for things going wrong, though, so you might want to
+      copy and paste your work to an external document every so often, just in case.</p>
+      <p class="hidelink"><a href="#" class="hide" onClick="hide_warning()">OK, got it!</a></p>
+    </div>
+    <div id="foxImage"></div>
+    <div id="foxCredit"></div>
+  </div>
+</div>
 </div> <!-- main -->
 
 <div id="about">
@@ -90,16 +84,13 @@
   href="https://github.com/joshuawalcher/writtenfox/blob/master/CONTRIBUTORS.md">contributors</a> and is now managed by <a href="http://twitter.com/josh_walcher">Josh</a> and hosted by <a href="http://www.bigboardroom.com/services/hosting/">BigBoardroom</a>.
   </p>
   <p>
-  Images are randomly selected from Flickr&apos;s &ldquo;most
-  interesting&rdquo; photos tagged with the search term of your
-  choice.  You can specify your own search term by editing the URL in
-  your browser's location bar <a
-  href="http://writtenfox.co/?search=dinosaur">like this</a>.
+  Images are randomly selected from RandomFox!
   </p>
   <p>
   Written? fox! is <a
   href="https://github.com/joshuawalcher/writtenfox">open source</a> and we're
   happy to accept improvements, bugfixes, or suggestions.
+  </p>
   <p>
   Enjoy!
   </p>
@@ -111,9 +102,5 @@
 		fetch_next_fox();
 	});
 </script>
-<!--[if lt IE 7 ]>
-  <script src="//ajax.googleapis.com/ajax/libs/chrome-frame/1.0.3/CFInstall.min.js"></script>
-  <script>window.attachEvent('onload',function(){CFInstall.check({mode:'overlay'})})</script>
-<![endif]-->
 </body>
 </html>
