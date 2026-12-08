@@ -69,16 +69,10 @@ function show_fox() {
 }
 
 function fetch_next_fox() {
-	fetch("https://randomfox.ca")
-		.then(function(response) { return response.json(); })
-		.then(function(data) {
-			next_fox.img_url = data.image;
-			next_fox.page_url = data.link;
-			next_fox.alt = "Photo via RandomFox";
-		})
-		.catch(function(err) {
-			console.error("Error fetching fox:", err);
-		});
+	var randomNum = Math.floor(Math.random() * 123) + 1;
+	next_fox.img_url = "https://randomfox.ca" + randomNum + ".jpg";
+	next_fox.page_url = "https://randomfox.ca" + randomNum;
+	next_fox.alt = "Photo via RandomFox";
 }
 
 function set_reward(howmany) {
